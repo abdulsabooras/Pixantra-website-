@@ -152,6 +152,7 @@
       position: relative; overflow: hidden;
       background: #0A0A0B; color: #fff;
       min-height: 100vh;
+      min-height: 100svh;
       display: flex; align-items: center;
       padding: 120px 0 64px;
     }
@@ -204,12 +205,19 @@
     }
     .work-card:hover .work-tile img { transform: scale(1.02); }
     .work-tile.tall img { object-fit: cover; object-position: top; }
-    .work-tile .tile-tag {
-      position: absolute; top: 16px; left: 16px; z-index: 1;
-      background: rgba(255, 255, 255, 0.94); color: #0A0A0B;
+    /* Category pills live in the caption, never on the artwork — a pill over
+       the image covered in-image headlines ("Le" of "Less NOISE" on Arace,
+       the top of "Our" on Knee Braces). */
+    .work-body .tile-tag {
+      display: inline-block; margin-bottom: 12px;
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--line);
       font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
       padding: 8px 12px; border-radius: 999px;
     }
+    /* Knee Braces: shift the artwork down so the "Our" headline clears
+       the tile's top edge with room to spare. */
+    .work-tile.knee { padding-top: 16px; }
     .work-body { padding: 24px 4px 0; }
     .work-body h3 { font-size: 20px; text-transform: none; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; }
     .work-body p { font-size: 15px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5; }
@@ -534,68 +542,68 @@
         <div class="work-grid">
           <article class="work-card reveal">
             <a href="https://www.behance.net/gallery/259487157/Pixantra-(Branding-Presentation)" target="_blank" rel="noopener">
-              <div class="work-tile"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/144464259487157.Y3JvcCwyNzYxLDIxNjAsNTQwLDA.png" alt="Pixantra branding and presentation project cover" loading="lazy"><span class="tile-tag">Branding</span></div>
-              <div class="work-body"><h3>Pixantra — Branding &amp; Presentation</h3><p>Our own brand identity — the system this website is built on.</p><span class="work-link">View on Behance →</span></div>
+              <div class="work-tile"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/144464259487157.Y3JvcCwyNzYxLDIxNjAsNTQwLDA.png" alt="Pixantra branding and presentation project cover" loading="lazy"></div>
+              <div class="work-body"><span class="tile-tag">Branding</span><h3>Pixantra — Branding &amp; Presentation</h3><p>Our own brand identity — the system this website is built on.</p><span class="work-link">View on Behance →</span></div>
             </a>
           </article>
           <article class="work-card reveal">
             <a href="https://www.behance.net/gallery/244702537/Ultimate-UX-Design-Services" target="_blank" rel="noopener">
-              <div class="work-tile tall"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/c32404244702537.699d8e3c7c24d.png" alt="Ultimate UX Design Services project cover" loading="lazy"><span class="tile-tag">UI / UX</span></div>
-              <div class="work-body"><h3>Ultimate UX Design Services</h3><p>Clean, user-first interface design for modern digital products.</p><span class="work-link">View on Behance →</span></div>
+              <div class="work-tile tall"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/c32404244702537.699d8e3c7c24d.png" alt="Ultimate UX Design Services project cover" loading="lazy"></div>
+              <div class="work-body"><span class="tile-tag">UI / UX</span><h3>Ultimate UX Design Services</h3><p>Clean, user-first interface design for modern digital products.</p><span class="work-link">View on Behance →</span></div>
             </a>
           </article>
           <article class="work-card reveal">
             <a href="https://www.behance.net/gallery/259669123/Inbox-Solutions-Logo-Brand-Identity" target="_blank" rel="noopener">
-              <div class="work-tile"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/20f602259669123.6b1888bc590ee.png" alt="Inbox Solutions logo and brand identity project cover" loading="lazy"><span class="tile-tag">Branding</span></div>
-              <div class="work-body"><h3>Inbox Solutions — Logo &amp; Brand Identity</h3><p>Full brand identity for a digital inbox and communications product.</p><span class="work-link">View on Behance →</span></div>
+              <div class="work-tile"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/20f602259669123.6b1888bc590ee.png" alt="Inbox Solutions logo and brand identity project cover" loading="lazy"></div>
+              <div class="work-body"><span class="tile-tag">Branding</span><h3>Inbox Solutions — Logo &amp; Brand Identity</h3><p>Full brand identity for a digital inbox and communications product.</p><span class="work-link">View on Behance →</span></div>
             </a>
           </article>
           <article class="work-card reveal">
             <a href="https://www.behance.net/gallery/259669315/Nebuela-Logo-Brand-Identity" target="_blank" rel="noopener">
-              <div class="work-tile"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/fbc949259669315.6b188a80dfe57.png" alt="Nebuela logo and brand identity project cover" loading="lazy"><span class="tile-tag">Branding</span></div>
-              <div class="work-body"><h3>Nebuela — Logo &amp; Brand Identity</h3><p>Brand identity and visuals for Nebuela — designed to stand out.</p><span class="work-link">View on Behance →</span></div>
+              <div class="work-tile"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/fbc949259669315.6b188a80dfe57.png" alt="Nebuela logo and brand identity project cover" loading="lazy"></div>
+              <div class="work-body"><span class="tile-tag">Branding</span><h3>Nebuela — Logo &amp; Brand Identity</h3><p>Brand identity and visuals for Nebuela — designed to stand out.</p><span class="work-link">View on Behance →</span></div>
             </a>
           </article>
           <article class="work-card reveal">
             <a href="https://www.behance.net/gallery/239727015/Its-leads-Hub-(Homepage)" target="_blank" rel="noopener">
-              <div class="work-tile tall"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/346ec7239727015.692f7bce937ab.png" alt="Its Leads Hub homepage design project cover" loading="lazy"><span class="tile-tag">Web Design</span></div>
-              <div class="work-body"><h3>Its Leads Hub — Homepage</h3><p>Homepage design for a lead-generation platform, built to convert.</p><span class="work-link">View on Behance →</span></div>
+              <div class="work-tile tall"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/346ec7239727015.692f7bce937ab.png" alt="Its Leads Hub homepage design project cover" loading="lazy"></div>
+              <div class="work-body"><span class="tile-tag">Web Design</span><h3>Its Leads Hub — Homepage</h3><p>Homepage design for a lead-generation platform, built to convert.</p><span class="work-link">View on Behance →</span></div>
             </a>
           </article>
           <article class="work-card reveal">
             <a href="https://www.behance.net/gallery/239726673/Incepture-Homepage-(Architecture-Company)" target="_blank" rel="noopener">
-              <div class="work-tile tall"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c6fce8239726673.692f79308ec90.png" alt="Incepture homepage for an architecture company project cover" loading="lazy"><span class="tile-tag">Web Design</span></div>
-              <div class="work-body"><h3>Incepture Homepage — Architecture Company</h3><p>A bold homepage for an architecture firm — structure, space, clarity.</p><span class="work-link">View on Behance →</span></div>
+              <div class="work-tile tall"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/c6fce8239726673.692f79308ec90.png" alt="Incepture homepage for an architecture company project cover" loading="lazy"></div>
+              <div class="work-body"><span class="tile-tag">Web Design</span><h3>Incepture Homepage — Architecture Company</h3><p>A bold homepage for an architecture firm — structure, space, clarity.</p><span class="work-link">View on Behance →</span></div>
             </a>
           </article>
           <article class="work-card reveal">
             <a href="https://www.behance.net/gallery/240648771/Rico-Restaurant-Special-Seafood-Experience" target="_blank" rel="noopener">
-              <div class="work-tile tall"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/1b3ee3240648771.6942e12c8fb11.png" alt="Rico Restaurant special seafood experience project cover" loading="lazy"><span class="tile-tag">Branding</span></div>
-              <div class="work-body"><h3>Rico Restaurant | Special Seafood Experience</h3><p>Branding and social visuals for a restaurant with real appetite appeal.</p><span class="work-link">View on Behance →</span></div>
+              <div class="work-tile tall"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/1b3ee3240648771.6942e12c8fb11.png" alt="Rico Restaurant special seafood experience project cover" loading="lazy"></div>
+              <div class="work-body"><span class="tile-tag">Branding</span><h3>Rico Restaurant | Special Seafood Experience</h3><p>Branding and social visuals for a restaurant with real appetite appeal.</p><span class="work-link">View on Behance →</span></div>
             </a>
           </article>
           <article class="work-card reveal">
             <a href="https://www.behance.net/gallery/239726223/Nikon-Social-Media-Poster" target="_blank" rel="noopener">
-              <div class="work-tile tall"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/0802a2239726223.692f76169f995.png" alt="Nikon social media poster project cover" loading="lazy"><span class="tile-tag">Social Media</span></div>
-              <div class="work-body"><h3>Nikon Social Media Poster</h3><p>Scroll-stopping social creative for a camera brand.</p><span class="work-link">View on Behance →</span></div>
+              <div class="work-tile tall"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/0802a2239726223.692f76169f995.png" alt="Nikon social media poster project cover" loading="lazy"></div>
+              <div class="work-body"><span class="tile-tag">Social Media</span><h3>Nikon Social Media Poster</h3><p>Scroll-stopping social creative for a camera brand.</p><span class="work-link">View on Behance →</span></div>
             </a>
           </article>
           <article class="work-card reveal">
             <a href="https://www.behance.net/gallery/239923711/Knee-Braces-Social-Media-Poster" target="_blank" rel="noopener">
-              <div class="work-tile"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/899e32239923711.Y3JvcCw0NTAwLDM1MTksMCw0OTA.png" alt="Knee Braces social media poster project cover" loading="lazy"><span class="tile-tag">Social Media</span></div>
-              <div class="work-body"><h3>Knee Braces Social Media Poster</h3><p>Clear, trustworthy social design for a healthcare product.</p><span class="work-link">View on Behance →</span></div>
+              <div class="work-tile knee"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/899e32239923711.Y3JvcCw0NTAwLDM1MTksMCw0OTA.png" alt="Knee Braces social media poster project cover" loading="lazy"></div>
+              <div class="work-body"><span class="tile-tag">Social Media</span><h3>Knee Braces Social Media Poster</h3><p>Clear, trustworthy social design for a healthcare product.</p><span class="work-link">View on Behance →</span></div>
             </a>
           </article>
           <article class="work-card reveal">
             <a href="https://www.behance.net/gallery/240648123/Special-Chicken-(Healthy-Tasty)" target="_blank" rel="noopener">
-              <div class="work-tile tall"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/602907240648123.6942debfb8b68.png" alt="Special Chicken healthy and tasty project cover" loading="lazy"><span class="tile-tag">Branding</span></div>
-              <div class="work-body"><h3>Special Chicken (Healthy &amp; Tasty)</h3><p>Fun, flavour-first branding for a food business.</p><span class="work-link">View on Behance →</span></div>
+              <div class="work-tile tall"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/602907240648123.6942debfb8b68.png" alt="Special Chicken healthy and tasty project cover" loading="lazy"></div>
+              <div class="work-body"><span class="tile-tag">Branding</span><h3>Special Chicken (Healthy &amp; Tasty)</h3><p>Fun, flavour-first branding for a food business.</p><span class="work-link">View on Behance →</span></div>
             </a>
           </article>
           <article class="work-card reveal">
             <a href="https://www.behance.net/gallery/244702253/Arace-Services-(All-posters)" target="_blank" rel="noopener">
-              <div class="work-tile"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/3efb95244702253.Y3JvcCwxMDgwLDg0NCwwLDI1MQ.png" alt="Arace Services poster series project cover" loading="lazy"><span class="tile-tag">Social Media</span></div>
-              <div class="work-body"><h3>Arace Services — All Posters</h3><p>A complete poster series for a services brand, kept consistent throughout.</p><span class="work-link">View on Behance →</span></div>
+              <div class="work-tile"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/3efb95244702253.Y3JvcCwxMDgwLDg0NCwwLDI1MQ.png" alt="Arace Services poster series project cover" loading="lazy"></div>
+              <div class="work-body"><span class="tile-tag">Social Media</span><h3>Arace Services — All Posters</h3><p>A complete poster series for a services brand, kept consistent throughout.</p><span class="work-link">View on Behance →</span></div>
             </a>
           </article>
         </div>
@@ -1053,9 +1061,12 @@
       /* Nav pill drops in from above */
       gsap.from('.nav-wrap', { y: -110, opacity: 0, duration: 0.7, ease: 'power3.out', delay: 0.1 });
 
-      /* Hero: line-split reveal, 80ms stagger, 0.8s, decisive entry ease */
-      gsap.from('.hero .line-inner', { yPercent: 110, duration: 0.8, ease: EASE, stagger: 0.08, delay: 0.25 });
-      gsap.from('.hero-eyebrow, .hero-side-list, .hero-sub, .hero-offer', { opacity: 0, y: 16, duration: 0.7, ease: 'power3.out', stagger: 0.08, delay: 0.45 });
+      /* Hero entrance is opacity-only: the old vertical translate made the
+         headline sit half-clipped at the fold on first paint (the reveal
+         was still running when the first screenshot landed). Text stays in
+         its final position from the first paint; it only fades in. */
+      gsap.from('.hero .line-inner', { opacity: 0, duration: 0.8, ease: EASE, stagger: 0.08, delay: 0.25 });
+      gsap.from('.hero-eyebrow, .hero-side-list, .hero-sub, .hero-offer', { opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, delay: 0.45 });
 
       /* Hero photo: subtle parallax drift only */
       gsap.to('#heroPhoto', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
