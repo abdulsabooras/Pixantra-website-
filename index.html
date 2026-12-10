@@ -73,7 +73,8 @@
     :focus-visible { outline: 2px solid var(--azure); outline-offset: 3px; border-radius: 4px; }
     /* Almost full-bleed: 24-32px side gutter, no narrow centred container */
     .wrap { width: 100%; padding: 0 32px; }
-    section { padding: 120px 0; scroll-margin-top: 96px; }
+    section { padding: 120px 0; scroll-margin-top: 110px; }
+    footer { scroll-margin-top: 110px; }
     h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.05em; text-transform: uppercase; }
     .accent { color: var(--azure); }
     .eyebrow {
@@ -171,7 +172,10 @@
         linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
       background-size: 56px 56px;
     }
-    .hero > * { position: relative; z-index: 1; }
+    /* Only the content wrappers sit above the photo/veil/grid.
+       (Do NOT use .hero > * here — it would knock the absolute
+       photo, veil and grid back into normal flow.) */
+    .hero > .wrap { position: relative; z-index: 1; }
     .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
     .hero-eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--azure-soft); }
     .hero-side-list { text-align: right; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); line-height: 2.1; }
@@ -187,7 +191,7 @@
     .hero-offer .offer-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--azure); flex-shrink: 0; }
 
     /* ============ Work — 3-column grid, 24px gaps, real images ============ */
-    .work-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+    .work-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
     .work-head p { color: var(--text-muted); max-width: 420px; }
     .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .work-card { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -195,13 +199,13 @@
     .work-card > a { display: block; }
     .work-tile {
       position: relative; overflow: hidden; border-radius: 8px;
-      aspect-ratio: 1.28 / 1; background: var(--card);
+      aspect-ratio: 4 / 3; background: var(--navy);
     }
     .work-tile img {
-      width: 100%; height: 100%; object-fit: cover;
+      width: 100%; height: 100%; object-fit: contain;
       transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .work-card:hover .work-tile img { transform: scale(1.04); }
+    .work-card:hover .work-tile img { transform: scale(1.02); }
     .work-tile .tile-tag {
       position: absolute; top: 16px; left: 16px; z-index: 1;
       background: rgba(255, 255, 255, 0.94); color: var(--navy);
@@ -280,6 +284,8 @@
     .statement .fill-line .accent { color: var(--azure); }
 
     /* ============ Process — fill headline + 3-card carousel ============ */
+    #process { padding-bottom: 64px; }
+    .conversation { padding-top: 64px; }
     .process-head { margin-bottom: 48px; }
     .process-head h2 { font-size: clamp(64px, 5vw, 80px); max-width: 900px; }
     .process-controls { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
@@ -324,6 +330,26 @@
     .about .eyebrow { color: var(--azure-soft); }
     .about h2 { font-size: clamp(56px, 5vw, 80px); max-width: 900px; margin-bottom: 24px; }
     .about p { color: rgba(255, 255, 255, 0.78); max-width: 680px; font-size: 18px; margin-bottom: 40px; }
+    /* Two-column founder layout — fills the empty right side with real work, no founder photo */
+    .about-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; }
+    .about-text h2 { max-width: 640px; }
+    .about-text p { margin-bottom: 40px; }
+    .about-visual { position: relative; padding-bottom: 40px; }
+    .about-visual .av-main { border-radius: 16px; overflow: hidden; background: var(--navy); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35); }
+    .about-visual .av-main img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; display: block; }
+    .about-visual .av-second {
+      position: absolute; right: -8px; bottom: 0; width: 54%;
+      border-radius: 12px; overflow: hidden; background: var(--navy);
+      border: 4px solid var(--navy); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+    .about-visual .av-second img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; display: block; }
+    .about-visual .av-chip {
+      position: absolute; left: 16px; top: 16px; z-index: 1;
+      background: rgba(255, 255, 255, 0.94); color: var(--navy);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 8px 12px; border-radius: 999px;
+    }
+    .about-visual .av-chip:hover { background: #fff; }
     .about-who { display: flex; align-items: center; gap: 16px; }
     .monogram {
       width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
@@ -370,7 +396,7 @@
     /* ============ Footer — giant wordmark, newsletter, 3 columns ============ */
     footer { background: var(--navy); color: #dfe4ff; padding: 64px 0 0; overflow: hidden; }
     .footer-wordmark {
-      font-size: clamp(4.2rem, 17.5vw, 17rem); font-weight: 800; line-height: 0.85;
+      font-size: clamp(4.2rem, 19.5vw, 24rem); font-weight: 800; line-height: 0.85;
       letter-spacing: -0.06em; color: #fff; text-transform: uppercase;
       white-space: nowrap; margin-bottom: 16px; user-select: none;
     }
@@ -409,6 +435,8 @@
       .services-layout { grid-template-columns: 1fr; gap: 48px; }
       .service-detail { min-height: 0; }
       .process-card { flex-basis: calc((100% - 24px) / 2); }
+      .about-layout { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual .av-second { right: 0; }
       .work-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -424,7 +452,7 @@
       .work-grid { grid-template-columns: 1fr; }
       .process-card { flex-basis: 86%; }
       .footer-grid { grid-template-columns: 1fr; gap: 48px; }
-      .footer-wordmark { font-size: 19vw; }
+      .footer-wordmark { font-size: 17.5vw; }
       .team-line { flex-direction: column; align-items: flex-start; }
       .service-detail h3 { margin-top: -72px; padding: 0 16px; }
     }
@@ -477,7 +505,7 @@
     <!-- ============ Hero — real photograph, navy overlay, diamond grid ============ -->
     <section class="hero grain">
       <div class="hero-photo" aria-hidden="true">
-        <img id="heroPhoto" src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&amp;fit=crop&amp;w=1920&amp;q=80" alt="" fetchpriority="high">
+        <img id="heroPhoto" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&amp;fit=crop&amp;w=1920&amp;q=80" alt="" fetchpriority="high">
       </div>
       <div class="hero-veil" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
@@ -710,14 +738,23 @@
     <!-- ============ About / Founder — dark navy ============ -->
     <section class="about grain" id="about">
       <div class="wrap">
-        <span class="eyebrow reveal">From The Founder</span>
-        <h2 class="reveal">Design is a<br>business <span class="accent">decision.</span></h2>
-        <p class="reveal">Pixantra was founded by Abdulsaboor Nizami — a designer and digital marketer who believes good design should pay for itself: more enquiries, more sales, more trust. Every project gets his direct attention, from the first call to launch.</p>
-        <div class="about-who reveal">
-          <span class="monogram" aria-hidden="true">AN</span>
-          <div>
-            <strong>Abdulsaboor Nizami</strong>
-            <span>Founder, Pixantra</span>
+        <div class="about-layout">
+          <div class="about-text">
+            <span class="eyebrow reveal">From The Founder</span>
+            <h2 class="reveal">Design is a<br>business <span class="accent">decision.</span></h2>
+            <p class="reveal">Pixantra was founded by Abdulsaboor Nizami — a designer and digital marketer who believes good design should pay for itself: more enquiries, more sales, more trust. Every project gets his direct attention, from the first call to launch.</p>
+            <div class="about-who reveal">
+              <span class="monogram" aria-hidden="true">AN</span>
+              <div>
+                <strong>Abdulsaboor Nizami</strong>
+                <span>Founder, Pixantra</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-visual reveal">
+            <div class="av-main"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/144464259487157.Y3JvcCwyNzYxLDIxNjAsNTQwLDA.png" alt="Pixantra brand identity work" loading="lazy"></div>
+            <div class="av-second"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/75522c259669123.Y3JvcCwyMzAxLDE4MDAsNDUwLDA.png" alt="Inbox Solutions brand identity work" loading="lazy"></div>
+            <a class="av-chip" href="https://www.behance.net/AbdulaboorDesign" target="_blank" rel="noopener">See all work on Behance →</a>
           </div>
         </div>
         <div class="team-line reveal">
@@ -1014,7 +1051,7 @@
           var id = a.getAttribute('href');
           if (id.length > 1) {
             var target = document.querySelector(id);
-            if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -96 }); }
+            if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -110 }); }
           } else if (id === '#top') {
             e.preventDefault(); lenis.scrollTo(0);
           }
@@ -1052,6 +1089,9 @@
           scrollTrigger: { trigger: line, start: 'top 85%', end: 'top 30%', scrub: 1 }
         });
       });
+
+      /* Re-measure after images load so reveals can't strand content invisible */
+      window.addEventListener('load', function () { ScrollTrigger.refresh(); });
     })();
   </script>
 </body>
